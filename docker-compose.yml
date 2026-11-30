@@ -1,4 +1,4 @@
-﻿services:
+services:
   db:
     image: postgres:17
     environment:
@@ -15,6 +15,7 @@
     restart: unless-stopped
 
   api:
+    image: ghcr.io/pereyrajd/citasmedicapp-api:latest
     build: .
     environment:
       ConnectionStrings__CitasDb: "Host=db;Port=5432;Database=citasdb;Username=citas;Password=${DB_PASSWORD}"
@@ -26,6 +27,7 @@
     restart: unless-stopped
 
   web:
+    image: ghcr.io/pereyrajd/citasmedicapp-web:latest
     build: ./frontend
     ports:
       - "8080:80"
