@@ -1,0 +1,9 @@
+﻿bin/
+obj/
+frontend/
+.vs/
+.git/
+*.user
+Dockerfile
+.dockerignore
+.env

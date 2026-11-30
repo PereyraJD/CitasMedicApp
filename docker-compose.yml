@@ -1,0 +1,37 @@
+﻿services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: citasdb
+      POSTGRES_USER: citas
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U citas -d citasdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: .
+    environment:
+      ConnectionStrings__CitasDb: "Host=db;Port=5432;Database=citasdb;Username=citas;Password=${DB_PASSWORD}"
+      ASPNETCORE_ENVIRONMENT: Production
+      TZ: America/Santo_Domingo
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  pgdata:
